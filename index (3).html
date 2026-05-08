@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forno Pizza – Wood Fired Perfection, Rawalpindi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:wght@300;400;600&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire: #E8621A;
+    --ember: #C94B0C;
+    --gold: #D4A847;
+    --cream: #F5ECD7;
+    --char: #0D0B09;
+    --ash: #1A1714;
+    --smoke: #2A2420;
+    --mist: #3D3530;
+    --text: #EDE8DF;
+    --muted: #8C7B6E;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--char);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  * { cursor: none; }
+  #cursor {
+    width: 14px; height: 14px;
+    background: var(--fire);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+  }
+  #cursor-ring {
+    width: 38px; height: 38px;
+    border: 1.5px solid rgba(232,98,26,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 76px;
+    background: linear-gradient(to bottom, rgba(13,11,9,0.97) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(13,11,9,0.97); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--fire), var(--ember));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--cream);
+  }
+  .nav-logo-text span { color: var(--fire); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  .nav-cta {
+    background: var(--fire);
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--ember); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 26px; height: 2px; background: var(--cream); border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    padding: 0 5vw;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200,60,10,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(232,98,26,0.08) 0%, transparent 50%),
+      linear-gradient(160deg, #0D0B09 0%, #1A1008 50%, #0D0B09 100%);
+  }
+
+  .hero-embers {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .ember-particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--fire);
+    border-radius: 50%;
+    animation: floatUp var(--dur, 4s) var(--delay, 0s) infinite ease-in;
+    opacity: 0;
+    box-shadow: 0 0 6px var(--fire);
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-80vh) translateX(var(--drift, 20px)); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 600px;
+    animation: heroIn 1s 0.3s both ease-out;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--fire);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--fire);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: var(--cream);
+  }
+  .hero-title .italic-line {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--fire);
+    display: block;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 44px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--fire), var(--ember));
+    color: #fff;
+    border: none;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+    box-shadow: 0 6px 30px rgba(232,98,26,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(232,98,26,0.5); }
+
+  .btn-ghost {
+    color: var(--cream);
+    border: 1px solid rgba(245,236,215,0.25);
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--fire); background: rgba(232,98,26,0.08); }
+
+  .hero-visual {
+    position: absolute; right: -2%; top: 50%;
+    transform: translateY(-50%);
+    width: min(550px, 55vw);
+    animation: heroImgIn 1.2s 0.5s both ease-out;
+  }
+  @keyframes heroImgIn {
+    from { opacity: 0; transform: translateY(-50%) scale(0.9) rotate(-5deg); }
+    to { opacity: 1; transform: translateY(-50%) scale(1) rotate(0deg); }
+  }
+  .hero-pizza-img {
+    width: 100%;
+    border-radius: 50%;
+    animation: slowSpin 40s linear infinite;
+    filter: drop-shadow(0 20px 80px rgba(232,98,26,0.5));
+  }
+  @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-stats {
+    position: absolute; bottom: 40px; left: 5vw;
+    display: flex; gap: 48px;
+    animation: heroIn 1s 0.8s both ease-out;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--fire);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SECTION LAYOUT ── */
+  section { padding: 100px 5vw; }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--fire);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::after {
+    content: '';
+    display: block; flex: 1; max-width: 60px;
+    height: 1px; background: var(--fire);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--fire); }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: linear-gradient(135deg, var(--ash), var(--smoke));
+    padding: 60px 5vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .about-pill {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .about-pill-icon {
+    width: 52px; height: 52px;
+    background: rgba(232,98,26,0.12);
+    border: 1px solid rgba(232,98,26,0.25);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .about-pill-text strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 3px;
+  }
+  .about-pill-text span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ── MENU ── */
+  .menu-section { background: var(--char); }
+
+  .menu-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px; flex-wrap: wrap; gap: 24px;
+  }
+
+  .menu-filters {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--muted);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--fire);
+    border-color: var(--fire);
+    color: #fff;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .pizza-card {
+    background: linear-gradient(160deg, var(--ash), var(--smoke));
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+  }
+  .pizza-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    border-color: rgba(232,98,26,0.3);
+  }
+
+  .card-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--fire);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    z-index: 2;
+  }
+  .card-badge.new { background: #2A8A4A; }
+
+  .card-img-wrap {
+    aspect-ratio: 1;
+    background: radial-gradient(ellipse at center, rgba(232,98,26,0.15) 0%, transparent 70%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-img-wrap::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at bottom, rgba(0,0,0,0.4) 0%, transparent 60%);
+  }
+  .card-pizza-emoji {
+    font-size: 7rem;
+    filter: drop-shadow(0 10px 30px rgba(232,98,26,0.4));
+    animation: pizzaFloat 4s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+  .pizza-card:hover .card-pizza-emoji { transform: scale(1.1) rotate(-5deg); }
+  @keyframes pizzaFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .card-body { padding: 20px 24px 28px; }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--fire);
+    letter-spacing: 1px;
+  }
+  .card-price small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0;
+    display: block;
+    font-weight: 400;
+  }
+  .card-add-btn {
+    width: 42px; height: 42px;
+    background: var(--fire);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .card-add-btn:hover { background: var(--ember); transform: scale(1.1); }
+
+  /* ── SPECIALTY SECTION ── */
+  .specialty-section {
+    background: linear-gradient(170deg, var(--ash) 0%, var(--char) 100%);
+    position: relative; overflow: hidden;
+  }
+  .specialty-section::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(232,98,26,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .specialty-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .specialty-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 20px 0 36px;
+    font-size: 0.95rem;
+  }
+
+  .ingredient-list {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 24px;
+  }
+  .ingredient-tag {
+    background: rgba(232,98,26,0.1);
+    border: 1px solid rgba(232,98,26,0.2);
+    color: var(--fire);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .specialty-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .oven-graphic {
+    width: 100%; max-width: 420px;
+    aspect-ratio: 1;
+    background: radial-gradient(ellipse at 40% 60%, rgba(232,98,26,0.25) 0%, rgba(13,11,9,0.9) 60%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9rem;
+    border: 1px solid rgba(232,98,26,0.15);
+    box-shadow:
+      0 0 80px rgba(232,98,26,0.15),
+      inset 0 0 80px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .oven-graphic::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 30%, rgba(255,140,50,0.12), transparent 60%);
+  }
+  .fire-glow {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(232,98,26,0.3), transparent);
+    animation: fireFlicker 2s ease-in-out infinite alternate;
+  }
+  @keyframes fireFlicker {
+    from { opacity: 0.6; transform: scaleY(1); }
+    to { opacity: 1; transform: scaleY(1.05); }
+  }
+
+  /* ── ORDER SECTION ── */
+  .order-section {
+    background: var(--char);
+    position: relative;
+  }
+
+  .order-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .order-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+    margin: 28px 0 12px;
+  }
+  .order-info p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .steps-list { list-style: none; }
+  .step-item {
+    display: flex; gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+  }
+  .step-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .step-num {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--fire), var(--ember));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(232,98,26,0.35);
+  }
+  .step-text strong { display: block; color: var(--cream); font-size: 0.95rem; margin-bottom: 4px; }
+  .step-text span { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── ORDER FORM ── */
+  .order-form-card {
+    background: linear-gradient(160deg, var(--ash), var(--smoke));
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 44px;
+    position: sticky; top: 100px;
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .form-subtitle { font-size: 0.82rem; color: var(--muted); margin-bottom: 32px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--cream);
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+    resize: none;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--mist); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--fire);
+    background: rgba(232,98,26,0.05);
+  }
+  .form-group select option { background: var(--ash); color: var(--cream); }
+
+  .size-toggle { display: flex; gap: 10px; }
+  .size-btn {
+    flex: 1;
+    padding: 10px 0;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+  .size-btn.active, .size-btn:hover {
+    background: var(--fire);
+    border-color: var(--fire);
+    color: #fff;
+  }
+
+  .payment-note {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(42,138,74,0.1);
+    border: 1px solid rgba(42,138,74,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 20px 0;
+    font-size: 0.82rem;
+    color: #6EC988;
+  }
+  .payment-note span { font-size: 1.1rem; }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--fire), var(--ember));
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(232,98,26,0.35);
+    margin-top: 8px;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(232,98,26,0.45); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonial-section {
+    background: linear-gradient(160deg, var(--ash) 0%, var(--char) 100%);
+    position: relative; overflow: hidden;
+  }
+  .testimonial-section::before {
+    content: '"';
+    position: absolute; top: -40px; left: 3vw;
+    font-family: 'Playfair Display', serif;
+    font-size: 30rem;
+    color: rgba(232,98,26,0.04);
+    line-height: 1;
+    pointer-events: none;
+    font-style: italic;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 60px;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 32px;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(232,98,26,0.2); }
+
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--fire), var(--ember));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+  }
+  .author-name { font-size: 0.88rem; color: var(--cream); font-weight: 500; }
+  .author-loc { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--char); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .contact-card {
+    display: flex; align-items: center; gap: 20px;
+    padding: 28px;
+    background: linear-gradient(135deg, var(--ash), var(--smoke));
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+    text-decoration: none;
+  }
+  .contact-card:hover { border-color: rgba(232,98,26,0.3); }
+  .contact-card-icon {
+    width: 54px; height: 54px;
+    background: rgba(232,98,26,0.1);
+    border: 1px solid rgba(232,98,26,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .contact-card-text strong {
+    display: block; color: var(--cream);
+    font-size: 0.95rem; margin-bottom: 4px;
+  }
+  .contact-card-text span { font-size: 0.82rem; color: var(--muted); }
+
+  .map-placeholder {
+    aspect-ratio: 16/9;
+    background: linear-gradient(160deg, var(--ash), var(--smoke));
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+  .map-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(232,98,26,0.08) 0%, transparent 70%);
+  }
+  .map-emoji { font-size: 3rem; }
+  .map-address {
+    text-align: center;
+    font-size: 0.9rem; color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+  .map-address small { display: block; font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ash);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 60px 5vw 30px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand-logo {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .footer-brand-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  .social-links { display: flex; gap: 12px; margin-top: 24px; }
+  .social-btn {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .social-btn:hover { background: var(--fire); border-color: var(--fire); }
+
+  .footer-col h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--fire); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 30px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
+  .footer-payment-icons { display: flex; gap: 10px; align-items: center; }
+  .payment-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 30px; right: 30px;
+    background: linear-gradient(135deg, #2A8A4A, #1e6e39);
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    z-index: 9000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.4s, opacity 0.4s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    display: flex; align-items: center; gap: 10px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── MOBILE NAV DRAWER ── */
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(13,11,9,0.98);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 36px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--fire); }
+  .mobile-close {
+    position: absolute; top: 24px; right: 24px;
+    background: none; border: none;
+    color: var(--cream); font-size: 2rem;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .about-strip { grid-template-columns: 1fr 1fr; }
+    .specialty-grid { grid-template-columns: 1fr; }
+    .specialty-visual { order: -1; }
+    .oven-graphic { max-width: 280px; font-size: 6rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .order-layout { grid-template-columns: 1fr; }
+    .order-form-card { position: static; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+    .hero-title { font-size: clamp(4rem, 18vw, 6rem); }
+
+    .about-strip { grid-template-columns: 1fr; gap: 24px; padding: 40px 5vw; }
+    .menu-header { flex-direction: column; align-items: flex-start; }
+    .menu-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    section { padding: 70px 5vw; }
+    .order-form-card { padding: 28px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    #cursor, #cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#order" onclick="toggleMenu()">Order Now</a>
+  <a href="#about" onclick="toggleMenu()">Our Story</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🔥</div>
+    <span class="nav-logo-text">FORNO <span>PIZZA</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#order">Order Online</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#order" class="nav-cta">Order Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-embers" id="embers"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Wood Fired Artisan</div>
+    <h1 class="hero-title">
+      <span class="italic-line">Authentic</span>
+      PIZZA
+    </h1>
+    <p class="hero-sub">Perfected in our hand-built wood-fired oven. Every crust tells a story of fire, flour, and passion — straight to your door in Rawalpindi.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">Order Now</a>
+      <a href="#menu" class="btn-ghost">Explore Menu</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="card-img-wrap" style="border-radius:50%; width:500px; height:500px; background: radial-gradient(ellipse at center, rgba(232,98,26,0.2) 0%, transparent 70%);">
+      <span class="card-pizza-emoji" style="font-size: 18rem;">🍕</span>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">500°</div>
+      <div class="stat-label">Oven Temp</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Pizzas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div class="about-pill fade-up">
+    <div class="about-pill-icon">🔥</div>
+    <div class="about-pill-text">
+      <strong>Wood-Fired Oven</strong>
+      <span>Authentic 500°C fire cooking</span>
+    </div>
+  </div>
+  <div class="about-pill fade-up">
+    <div class="about-pill-icon">🚀</div>
+    <div class="about-pill-text">
+      <strong>Fast Delivery</strong>
+      <span>Hot & fresh to your door</span>
+    </div>
+  </div>
+  <div class="about-pill fade-up">
+    <div class="about-pill-icon">🌿</div>
+    <div class="about-pill-text">
+      <strong>Fresh Ingredients</strong>
+      <span>Locally sourced, daily fresh</span>
+    </div>
+  </div>
+  <div class="about-pill fade-up">
+    <div class="about-pill-icon">💳</div>
+    <div class="about-pill-text">
+      <strong>Easy Payment</strong>
+      <span>Cash on Delivery available</span>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-label">Our Selection</div>
+      <h2 class="section-title">Pizza <em>Menu</em></h2>
+    </div>
+    <div class="menu-filters">
+      <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+      <button class="filter-btn" onclick="filterMenu('chicken', this)">Chicken</button>
+      <button class="filter-btn" onclick="filterMenu('veggie', this)">Veggie</button>
+      <button class="filter-btn" onclick="filterMenu('spicy', this)">Spicy</button>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="pizza-card fade-up" data-cat="chicken">
+      <span class="card-badge">Bestseller</span>
+      <div class="card-img-wrap">
+        <span class="card-pizza-emoji">🍕</span>
+        <div class="fire-glow"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Forno Special</div>
+        <div class="card-desc">Chicken, Mozzarella, Olives, Capsicum, Mushrooms, Secret Sauce</div>
+        <div class="card-footer">
+          <div class="card-price">Rs. 1,599 <small>Medium | Large +200</small></div>
+          <button class="card-add-btn" onclick="addToOrder('Forno Special')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pizza-card fade-up" data-cat="chicken">
+      <span class="card-badge new">New</span>
+      <div class="card-img-wrap">
+        <span class="card-pizza-emoji">🍗</span>
+        <div class="fire-glow"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Chicken Tikka</div>
+        <div class="card-desc">Spiced Chicken Tikka, Onion, Capsicum, Mozzarella, Mint Chutney</div>
+        <div class="card-footer">
+          <div class="card-price">Rs. 1,499 <small>Medium | Large +200</small></div>
+          <button class="card-add-btn" onclick="addToOrder('Chicken Tikka')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pizza-card fade-up" data-cat="spicy">
+      <div class="card-img-wrap">
+        <span class="card-pizza-emoji">🌶️</span>
+        <div class="fire-glow"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Spicy BBQ</div>
+        <div class="card-desc">BBQ Chicken, Jalapeños, Red Onion, Mozzarella, Smoky BBQ Sauce</div>
+        <div class="card-footer">
+          <div class="card-price">Rs. 1,549 <small>Medium | Large +200</small></div>
+          <button class="card-add-btn" onclick="addToOrder('Spicy BBQ')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pizza-card fade-up" data-cat="veggie">
+      <div class="card-img-wrap">
+        <span class="card-pizza-emoji">🧀</span>
+        <div class="fire-glow"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Cheese Lover</div>
+        <div class="card-desc">100% Mozzarella, Ricotta, Parmesan, Extra Cheese Blend</div>
+        <div class="card-footer">
+          <div class="card-price">Rs. 1,299 <small>Medium | Large +200</small></div>
+          <button class="card-add-btn" onclick="addToOrder('Cheese Lover')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pizza-card fade-up" data-cat="spicy">
+      <span class="card-badge">Hot 🔥</span>
+      <div class="card-img-wrap">
+        <span class="card-pizza-emoji">🥩</span>
+        <div class="fire-glow"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Pepperoni Fiesta</div>
+        <div class="card-desc">Pepperoni, Mozzarella, Crushed Chillies, Pizza Sauce, Basil</div>
+        <div class="card-footer">
+          <div class="card-price">Rs. 1,399 <small>Medium | Large +200</small></div>
+          <button class="card-add-btn" onclick="addToOrder('Pepperoni Fiesta')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pizza-card fade-up" data-cat="veggie">
+      <div class="card-img-wrap">
+        <span class="card-pizza-emoji">🌱</span>
+        <div class="fire-glow"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Garden Harvest</div>
+        <div class="card-desc">Mushrooms, Bell Peppers, Onion, Cherry Tomatoes, Pesto, Mozzarella</div>
+        <div class="card-footer">
+          <div class="card-price">Rs. 1,199 <small>Medium | Large +200</small></div>
+          <button class="card-add-btn" onclick="addToOrder('Garden Harvest')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pizza-card fade-up" data-cat="chicken">
+      <div class="card-img-wrap">
+        <span class="card-pizza-emoji">🏆</span>
+        <div class="fire-glow"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Forno Supreme</div>
+        <div class="card-desc">Chicken, Beef, Onions, Capsicum, Olives, Mushrooms, Mozzarella</div>
+        <div class="card-footer">
+          <div class="card-price">Rs. 1,799 <small>Medium | Large +200</small></div>
+          <button class="card-add-btn" onclick="addToOrder('Forno Supreme')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pizza-card fade-up" data-cat="spicy">
+      <span class="card-badge">Signature</span>
+      <div class="card-img-wrap">
+        <span class="card-pizza-emoji">🌊</span>
+        <div class="fire-glow"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Inferno Wings</div>
+        <div class="card-desc">Chicken Wings chunks, Ghost Pepper Sauce, Jalapeños, Smoked Cheese</div>
+        <div class="card-footer">
+          <div class="card-price">Rs. 1,649 <small>Medium | Large +200</small></div>
+          <button class="card-add-btn" onclick="addToOrder('Inferno Wings')">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SPECIALTY -->
+<section class="specialty-section" id="about">
+  <div class="section-label">Our Craft</div>
+  <h2 class="section-title">The Art of<br><em>Wood-Fired</em> Perfection</h2>
+
+  <div class="specialty-grid">
+    <div class="specialty-text fade-up">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--cream); margin:20px 0 12px;">Hand-crafted since day one</h3>
+      <p>Every Forno Pizza begins with dough that's slow-fermented for 48 hours, giving it that signature airy, chewy crust. We stretch it by hand, layer it with house-made tomato sauce, and fire it in our wood-burning oven at over 500°C — cooking it in just 90 seconds to achieve the perfect leopard-spotted char.</p>
+      <p>Sourced from Rawalpindi's finest markets, our ingredients are always fresh. From creamy mozzarella to hand-picked herbs — every bite is a commitment to quality.</p>
+      <div class="ingredient-list">
+        <span class="ingredient-tag">48h Dough</span>
+        <span class="ingredient-tag">Hand-stretched</span>
+        <span class="ingredient-tag">Wood-fired 500°C</span>
+        <span class="ingredient-tag">Fresh Mozzarella</span>
+        <span class="ingredient-tag">House Sauce</span>
+        <span class="ingredient-tag">Local Herbs</span>
+      </div>
+      <div style="margin-top: 36px;">
+        <a href="#order" class="btn-primary">Taste the Difference</a>
+      </div>
+    </div>
+
+    <div class="specialty-visual fade-up">
+      <div class="oven-graphic">
+        <span>🔥</span>
+        <div class="fire-glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order-section" id="order">
+  <div class="section-label">Place Your Order</div>
+  <h2 class="section-title">Order <em>Online</em></h2>
+
+  <div class="order-layout">
+    <div class="order-info fade-up">
+      <h3>How It Works</h3>
+      <p>Ordering from Forno Pizza is simple and fast. Fill in your details and we'll bring hot, fresh pizza right to your door in Rawalpindi.</p>
+
+      <ul class="steps-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Choose Your Pizza</strong>
+            <span>Pick from our handcrafted menu — any size, any flavour</span>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Share Your Details</strong>
+            <span>Name, address, and phone number for delivery confirmation</span>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>We Confirm & Cook</strong>
+            <span>Our team calls you to confirm your order immediately</span>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <strong>Enjoy & Pay on Delivery</strong>
+            <span>Pay cash when your hot pizza arrives at the door</span>
+          </div>
+        </li>
+      </ul>
+
+      <div style="margin-top: 40px; padding: 28px; background: linear-gradient(135deg, var(--ash), var(--smoke)); border-radius: 14px; border: 1px solid rgba(255,255,255,0.06);">
+        <div style="font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px;">Or Call Directly</div>
+        <a href="tel:03315431163" style="font-family:'Bebas Neue',sans-serif; font-size: 2rem; color: var(--fire); text-decoration: none; letter-spacing: 2px; display: block;">📞 0331 5431163</a>
+        <p style="font-size: 0.8rem; color: var(--muted); margin-top: 8px;">Available daily 12pm – 12am</p>
+      </div>
+    </div>
+
+    <div class="order-form-card fade-up">
+      <div class="form-title">Place Your Order</div>
+      <div class="form-subtitle">Fill in the details and we'll call you to confirm</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="custName" placeholder="e.g. Ahmad Khan">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="custPhone" placeholder="03XX-XXXXXXX">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <input type="text" id="custAddress" placeholder="Street, Area, Rawalpindi">
+      </div>
+
+      <div class="form-group">
+        <label>Choose Pizza</label>
+        <select id="pizzaChoice">
+          <option value="">Select a pizza...</option>
+          <option>Forno Special – Rs. 1,599</option>
+          <option>Chicken Tikka – Rs. 1,499</option>
+          <option>Spicy BBQ – Rs. 1,549</option>
+          <option>Cheese Lover – Rs. 1,299</option>
+          <option>Pepperoni Fiesta – Rs. 1,399</option>
+          <option>Garden Harvest – Rs. 1,199</option>
+          <option>Forno Supreme – Rs. 1,799</option>
+          <option>Inferno Wings – Rs. 1,649</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Size</label>
+        <div class="size-toggle">
+          <button class="size-btn active" onclick="selectSize(this)">Medium</button>
+          <button class="size-btn" onclick="selectSize(this)">Large (+Rs. 200)</button>
+          <button class="size-btn" onclick="selectSize(this)">Family (+Rs. 400)</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Special Instructions (optional)</label>
+        <textarea id="custNote" rows="3" placeholder="Extra cheese, less spicy, etc."></textarea>
+      </div>
+
+      <div class="payment-note">
+        <span>✅</span>
+        Cash on Delivery — Pay when your pizza arrives. No card needed.
+      </div>
+
+      <button class="submit-btn" onclick="submitOrder()">🍕 Place Order Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section">
+  <div class="section-label">What They Say</div>
+  <h2 class="section-title">Happy <em>Customers</em></h2>
+
+  <div class="testimonial-grid">
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"Hands down the best pizza in Rawalpindi. That wood-fired crust is absolutely next level — perfectly charred and chewy."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">AK</div>
+        <div>
+          <div class="author-name">Ahmad Khan</div>
+          <div class="author-loc">Saidpur Road, Rawalpindi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"The Chicken Tikka pizza is just incredible — it's got that desi touch that makes it feel like home. Ordered three times this week!"</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">FM</div>
+        <div>
+          <div class="author-name">Fatima Malik</div>
+          <div class="author-loc">Murree Road, Rawalpindi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"Super fast delivery and the pizza arrived piping hot. Forno Special is our family favourite. Best value pizza in the city by far."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">UB</div>
+        <div>
+          <div class="author-name">Usman Baig</div>
+          <div class="author-loc">Satellite Town, Rawalpindi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Find <em>Us</em></h2>
+
+  <div class="contact-grid">
+    <div class="fade-up">
+      <a href="tel:03315431163" class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div class="contact-card-text">
+          <strong>Call to Order</strong>
+          <span>0331 5431163 — Available 12pm–12am</span>
+        </div>
+      </a>
+      <a href="https://wa.me/923315431163" class="contact-card" target="_blank">
+        <div class="contact-card-icon">💬</div>
+        <div class="contact-card-text">
+          <strong>WhatsApp</strong>
+          <span>0331 5431163 — Quick order via chat</span>
+        </div>
+      </a>
+      <div class="contact-card" style="text-decoration:none;">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-text">
+          <strong>Our Location</strong>
+          <span>Saidpur Road, Near Al Sheikh Tikka House, Rawalpindi</span>
+        </div>
+      </div>
+      <div class="contact-card" style="text-decoration:none;">
+        <div class="contact-card-icon">🕐</div>
+        <div class="contact-card-text">
+          <strong>Opening Hours</strong>
+          <span>Daily — 12:00 PM to 12:00 AM (Midnight)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-placeholder fade-up">
+      <div class="map-emoji">📍</div>
+      <div class="map-address">
+        Forno Pizza — Rawalpindi
+        <small>Saidpur Road, Near Al Sheikh Tikka House</small>
+      </div>
+      <a href="https://maps.google.com/?q=Saidpur+Road+Rawalpindi" target="_blank" class="btn-ghost" style="margin-top: 8px; font-size: 0.78rem; padding: 10px 24px;">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-logo">
+        <div class="nav-logo-icon">🔥</div>
+        <span class="nav-logo-text">FORNO <span>PIZZA</span></span>
+      </div>
+      <p class="footer-brand-desc">Wood-fired artisan pizza crafted with passion in the heart of Rawalpindi. Authentic taste, perfected in every slice.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="https://wa.me/923315431163" class="social-btn">💬</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#menu">Forno Special</a></li>
+        <li><a href="#menu">Chicken Tikka</a></li>
+        <li><a href="#menu">Spicy BBQ</a></li>
+        <li><a href="#menu">Cheese Lover</a></li>
+        <li><a href="#menu">Forno Supreme</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#order">Order Online</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:03315431163">0331 5431163</a></li>
+        <li><a href="#">Saidpur Road, Rawalpindi</a></li>
+        <li><a href="#">12pm – 12am Daily</a></li>
+        <li><a href="https://wa.me/923315431163">WhatsApp Order</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Forno Pizza, Rawalpindi. All rights reserved.</p>
+    <div class="footer-payment-icons">
+      <span class="payment-pill">Cash on Delivery</span>
+      <span class="payment-pill">JazzCash</span>
+      <span class="payment-pill">EasyPaisa</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✅ <span id="toastMsg">Added to order!</span></div>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  document.addEventListener('mousemove', e => {
+    cursor.style.transform = `translate(${e.clientX - 7}px, ${e.clientY - 7}px)`;
+    ring.style.transform = `translate(${e.clientX - 19}px, ${e.clientY - 19}px)`;
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Hamburger
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  document.getElementById('hamburger').addEventListener('click', toggleMenu);
+  document.getElementById('mobileClose').addEventListener('click', toggleMenu);
+
+  // Ember particles
+  const embers = document.getElementById('embers');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'ember-particle';
+    p.style.cssText = `
+      left: ${Math.random() * 60 + 40}%;
+      bottom: 0;
+      --dur: ${3 + Math.random() * 4}s;
+      --delay: ${Math.random() * 5}s;
+      --drift: ${(Math.random() - 0.5) * 60}px;
+      width: ${1 + Math.random() * 3}px;
+      height: ${1 + Math.random() * 3}px;
+    `;
+    embers.appendChild(p);
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Menu filter
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pizza-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+
+  // Size toggle
+  function selectSize(btn) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Add to order (scroll to form + prefill)
+  function addToOrder(name) {
+    const sel = document.getElementById('pizzaChoice');
+    for (let opt of sel.options) {
+      if (opt.text.startsWith(name)) { sel.value = opt.value; break; }
+    }
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    showToast(`${name} selected! Fill your details below.`);
+  }
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  // Submit order
+  function submitOrder() {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const pizza = document.getElementById('pizzaChoice').value;
+
+    if (!name || !phone || !address || !pizza) {
+      showToastError('Please fill in all required fields.');
+      return;
+    }
+
+    // Compose WhatsApp message
+    const size = document.querySelector('.size-btn.active')?.textContent || 'Medium';
+    const note = document.getElementById('custNote').value.trim();
+    const msg = `🍕 *New Order — Forno Pizza*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n📍 Address: ${address}\n🍕 Pizza: ${pizza}\n📏 Size: ${size}${note ? '\n📝 Note: ' + note : ''}\n\n💵 Payment: Cash on Delivery`;
+
+    window.open(`https://wa.me/923315431163?text=${encodeURIComponent(msg)}`, '_blank');
+    showToast('Order sent via WhatsApp! We\'ll call to confirm.');
+  }
+
+  function showToastError(msg) {
+    const t = document.getElementById('toast');
+    t.style.background = 'linear-gradient(135deg,#c0392b,#96281b)';
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => {
+      t.classList.remove('show');
+      t.style.background = '';
+    }, 3200);
+  }
+</script>
+</body>
+</html>
